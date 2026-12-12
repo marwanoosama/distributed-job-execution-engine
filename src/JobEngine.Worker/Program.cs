@@ -12,7 +12,7 @@ builder.Services.Configure<HostOptions>(o =>
     o.ShutdownTimeout = TimeSpan.FromSeconds(builder.Configuration.GetValue("Worker:ShutdownTimeoutSeconds", 30)));
 
 // one worker identity for the whole process, shared by WorkerService and WorkerHeartbeatService
-builder.Services.AddSingleton(new WorkerEntity { Hostname = Environment.MachineName });
+builder.Services.AddSingleton(new WorkerEntity { Hostname = builder.Configuration["Worker:Name"] ?? Environment.MachineName });
 
 builder.Services.AddHostedService<WorkerHeartbeatService>();
 builder.Services.AddHostedService<WorkerService>();
