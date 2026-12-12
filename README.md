@@ -3,9 +3,15 @@
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?logo=.net&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![tests](https://img.shields.io/badge/tests-15_passed-2EA043)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
 > A **distributed background job engine** built from scratch in .NET 10, PostgreSQL, and Redis. Designed to show how real job systems work under the hood — exponential backoff with jitter, dead-letter queue, idempotency keys, priority queues, scheduled jobs, per-job timeouts, distributed leases, crash recovery, and a live React dashboard.
+
+![Live Worker Crash Recovery Demo](docs/crash-recovery-demo.gif)
+*Live failover demo: `worker-node-1` is killed mid-job (`SIGKILL`), its Redis lease expires, `CrashMonitor` marks Attempt #1 `LeaseExpired`, and `worker-node-2` automatically recovers and completes Attempt #2. Full 1m40s guided 1080p walkthrough: [`docs/demo.mp4`](docs/demo.mp4).*
 
 ## Table of Contents
 
@@ -14,7 +20,6 @@
 - [Example Usage (curl)](#example-usage-curl)
 - [Running it](#running-it)
 - [Test cases](#test-cases)
-- [Design decisions](#design-decisions)
 - [License](#license)
 
 ## Architecture
@@ -139,6 +144,19 @@ curl localhost:5000/api/stats
 ```
 
 ## Running it
+
+### With Docker Compose (recommended)
+
+Starts PostgreSQL, Redis, the API (auto-runs migrations), Scheduler, 3 Worker replicas, and the Dashboard:
+
+```bash
+docker compose up --build
+```
+
+- **Dashboard:** `http://localhost:3000` (override with `DASHBOARD_PORT`)
+- **API:** `http://localhost:5000` (override with `API_PORT`)
+
+### Locally without Docker
 
 Requires .NET 10, PostgreSQL (database `JobEngine`), Redis, and Node 20+ for the dashboard.
 
