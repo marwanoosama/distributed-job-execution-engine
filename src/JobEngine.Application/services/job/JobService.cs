@@ -12,7 +12,6 @@ public class JobService(IJobDbContext dbContext, IJobQueue queue, ILogger<JobSer
     public async Task<Job> CreateJob(SubmitJobRequest req, CancellationToken ct = default)
     {
         var idempotencyKey = string.IsNullOrWhiteSpace(req.IdempotencyKey) ? null : req.IdempotencyKey.Trim();
-        
         if (idempotencyKey is not null)
         {
             var existing = await dbContext.Jobs.AsNoTracking().FirstOrDefaultAsync(j => j.IdempotencyKey == idempotencyKey, ct);

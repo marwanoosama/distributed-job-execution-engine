@@ -5,6 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace JobEngine.Scheduler;
 
+
+// recover expired leases
 public class CrashMonitor(IServiceScopeFactory scopes, ILeaseManager leases, IJobQueue queue,
     RetryPolicy retryPolicy, IConfiguration config, ILogger<CrashMonitor> log) : BackgroundService
 {

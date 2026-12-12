@@ -7,14 +7,13 @@ public class RedisJobQueue(IConnectionMultiplexer mux) : IJobQueue
 {
     private IDatabase Redis => mux.GetDatabase();
 
+    #region redis keys
     private static string QueueKey(int priority) => priority switch
     {
         0 => "queue:high",
         1 => "queue:normal",
         _ => "queue:low"
     };
-
-    #region redis keys
 
     private static string ProcessingKey(string workerId) => $"processing:{workerId}";
     private const string DelayedKey = "delayed";

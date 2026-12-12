@@ -4,7 +4,7 @@ import { StatsCards, ThroughputChart } from './components/Stats';
 import { JobsTable } from './components/JobsTable';
 import { WorkersTable } from './components/WorkersTable';
 
-const REFRESH_MS = 5000;
+const REFRESH_MS = 1000;
 
 export default function App() {
   const [stats, setStats] = useState<Stats | null>(null);
